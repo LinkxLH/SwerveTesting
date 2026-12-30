@@ -116,6 +116,9 @@ public class SwerveDrive extends SubsystemBase {
 
         m_poseEstimator.update(getGyroHeading(), getModulePositions());
         publishTelemetry();
+        if(DriveConstants.DEBUG_MODE) {
+            publishDebug();
+        }
     }
 
     public static synchronized SwerveDrive getInstance() {
@@ -305,6 +308,16 @@ public class SwerveDrive extends SubsystemBase {
         SmartDashboard.putBoolean("Drive/CanHealthy", hasHealthyCanBus());
         SmartDashboard.putBoolean("Drive/GyroConnected", m_gyro.isConnected());
         SmartDashboard.putBoolean("Drive/VisionAccepted", m_visionMeasurementAccepted);
+    }
+
+    private void publishDebug(){
+        SmartDashboard.putNumber("Drive/GyroYawRateRadPerSec", getGyroYawRateRadPerSec());
+        SwerveModuleState[] states = getModuleStates();
+        for (int index = 0; index < m_modules.length; index++) {
+            SmartDashboard.putNumber("Drive/" + MODULE_NAMES[index] + "/SteerAngleDeg", states[index].angle.getDegrees());
+            SmartDashboard.putNumber("Drive/" + MODULE_NAMES[index] + "/DriveSpeedMPS", states[index].speedMetersPerSecond);
+            m_modules[index].publishDebug();
+        }
     }
 
     private static boolean isFinite(Pose2d pose) {

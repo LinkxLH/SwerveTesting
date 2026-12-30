@@ -24,19 +24,19 @@ public final class DriveConstants {
     public static final int[] CANCODER_CAN_IDS = {5, 21, 3, 4};
 
     public static final boolean[] DRIVE_MOTOR_INVERTED = {false, false, false, false};
-    public static final boolean[] STEER_MOTOR_INVERTED = {false, false, false, false};
+    public static final boolean[] STEER_MOTOR_INVERTED = {true, true, true, true};
 
     // Converted from SwerveConsts ABS_ENCODERS offsets (degrees -> rotations)
     public static final double[] CANCODER_MAGNET_OFFSETS_ROTATIONS = {
-        80.507 / 360.0,
-        137.37 / 360.0,
-        -149.150 / 360.0,
-        -27.509 / 360.0
+        -84.37494557200081 / 360.0,
+        184.8215311667167 / 360.0,
+        100.44635336828412 / 360.0,
+        190.17873540070286 / 360.0
     };
 
     // SwerveConsts has GYRO_DIRECTION = -1 (CCW should be positive); sign inversion not yet applied in DriveConstants
     public static final double GYRO_DIRECTION = -1.0;
-    public static final boolean DEBUG_MODE = false;
+    public static final boolean DEBUG_MODE = true;
 
     // ==================== Geometry & Kinematics ====================
 
@@ -71,26 +71,26 @@ public final class DriveConstants {
     public static final double MAX_TELEOP_ANGULAR_RAD_PER_SEC = Units.degreesToRadians(180.0);
 
     public static final double DEADBAND_PERCENT = 0.02; // Unknown in SwerveConsts
-    public static final double MAX_TRANSLATION_SLEW_RATE_MPS_PER_SEC = 0.0; // Unknown in SwerveConsts
-    public static final double MAX_ROTATION_SLEW_RATE_RAD_PER_SEC2 = 0.0; // Unknown in SwerveConsts
-    public static final double ZERO_VELOCITY_HOLD_THRESHOLD_MPS = 0.0; // Unknown in SwerveConsts
-    public static final double ZERO_VELOCITY_HOLD_ANGULAR_THRESHOLD_RAD_PER_SEC = 0.0; // Unknown in SwerveConsts
+    public static final double MAX_TRANSLATION_SLEW_RATE_MPS_PER_SEC = 6.0; // Unknown in SwerveConsts
+    public static final double MAX_ROTATION_SLEW_RATE_RAD_PER_SEC2 = 25.0; // Unknown in SwerveConsts
+    public static final double ZERO_VELOCITY_HOLD_THRESHOLD_MPS = 0.05; // Unknown in SwerveConsts
+    public static final double ZERO_VELOCITY_HOLD_ANGULAR_THRESHOLD_RAD_PER_SEC = 0.05; // Unknown in SwerveConsts
 
     // ==================== Current Limits & Power ====================
 
-    public static final double VOLTAGE_COMPENSATION_NOMINAL_VOLTS = 0.0; // Unknown in SwerveConsts
-    public static final double DRIVE_STATOR_CURRENT_LIMIT_AMPS = 0.0; // Unknown in SwerveConsts
-    public static final boolean ENABLE_DRIVE_STATOR_CURRENT_LIMIT = false; // Unknown in SwerveConsts
-    public static final double DRIVE_SUPPLY_CURRENT_LIMIT_AMPS = 0.0; // Unknown in SwerveConsts
-    public static final boolean ENABLE_DRIVE_SUPPLY_CURRENT_LIMIT = false; // Unknown in SwerveConsts
-    public static final int STEER_SMART_CURRENT_LIMIT_AMPS = 0; // Unknown in SwerveConsts
+    public static final double VOLTAGE_COMPENSATION_NOMINAL_VOLTS = 12; // Unknown in SwerveConsts
+    public static final double DRIVE_STATOR_CURRENT_LIMIT_AMPS = 80.0; // Unknown in SwerveConsts
+    public static final boolean ENABLE_DRIVE_STATOR_CURRENT_LIMIT = true; // Unknown in SwerveConsts
+    public static final double DRIVE_SUPPLY_CURRENT_LIMIT_AMPS = 40.0; // Unknown in SwerveConsts
+    public static final boolean ENABLE_DRIVE_SUPPLY_CURRENT_LIMIT = true; // Unknown in SwerveConsts
+    public static final int STEER_SMART_CURRENT_LIMIT_AMPS = 20; // Unknown in SwerveConsts
 
     // ==================== Control Gains ====================
 
     public static final double DRIVE_KP = 0.1;
     public static final double DRIVE_KI = 0.0;
     public static final double DRIVE_KD = 0.0;
-    public static final double DRIVE_KS_VOLTS = 0.0;
+    public static final double DRIVE_KS_VOLTS = 0.15;
     public static final double DRIVE_KV_VOLT_SEC_PER_METER = 1.0 / 8.5;
     public static final double DRIVE_KA_VOLT_SEC2_PER_METER = 0.0; // Unknown in SwerveConsts
 
@@ -105,9 +105,9 @@ public final class DriveConstants {
 
     // ==================== Odometry & Vision Guards ====================
 
-    public static final double ODOMETRY_STATE_STD_DEV_X_METERS = 0.0; // Unknown in SwerveConsts
-    public static final double ODOMETRY_STATE_STD_DEV_Y_METERS = 0.0; // Unknown in SwerveConsts
-    public static final double ODOMETRY_STATE_STD_DEV_THETA_RAD = 0.0; // Unknown in SwerveConsts
+    public static final double ODOMETRY_STATE_STD_DEV_X_METERS = 0.05; // Unknown in SwerveConsts
+    public static final double ODOMETRY_STATE_STD_DEV_Y_METERS = 0.05; // Unknown in SwerveConsts
+    public static final double ODOMETRY_STATE_STD_DEV_THETA_RAD = 0.05; // Unknown in SwerveConsts
 
     public static final double VISION_MAX_AMBIGUITY = 0.0; // Unknown in SwerveConsts
     public static final double VISION_MAX_POSE_JUMP_METERS = 0.0; // Unknown in SwerveConsts

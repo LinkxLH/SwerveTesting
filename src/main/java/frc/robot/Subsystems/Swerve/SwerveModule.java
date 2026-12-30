@@ -28,6 +28,7 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 /**
  * Hardware encapsulation for one SDS MK4 swerve module (Kraken X60/TalonFX drive,
@@ -267,5 +268,10 @@ public class SwerveModule {
 
     public String getModuleName() {
         return m_moduleName;
+    }
+
+    public void publishDebug(){
+        SmartDashboard.putNumber("Drive/" + getModuleName() + "/desiredSteerAngle", m_desiredState.angle.getDegrees());
+        SmartDashboard.putNumber("Drive/" + getModuleName() + "/desiredDriveSpeed", m_desiredState.speedMetersPerSecond);
     }
 }
