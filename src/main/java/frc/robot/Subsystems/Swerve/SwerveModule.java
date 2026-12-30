@@ -193,10 +193,9 @@ public class SwerveModule {
     }
 
     public void syncSteerEncoderToAbsolute() {
-        double absoluteRadians = getAbsoluteAngle().getRadians();
-        m_steerEncoder.setPosition(absoluteRadians);
+        m_cancoderAbsolutePositionSignal.waitForUpdate(0.25);
+        m_steerEncoder.setPosition(getAbsoluteAngle().getRadians());
     }
-
     public Rotation2d getAbsoluteAngle() {
         double rotations = m_cancoderAbsolutePositionSignal.getValueAsDouble();
         if (!Double.isFinite(rotations)) {

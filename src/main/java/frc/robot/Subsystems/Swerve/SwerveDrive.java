@@ -81,6 +81,8 @@ public class SwerveDrive extends SubsystemBase {
                 DriveConstants.ODOMETRY_STATE_STD_DEV_Y_METERS,
                 DriveConstants.ODOMETRY_STATE_STD_DEV_THETA_RAD);
 
+        syncModuleEncoders();
+
         m_poseEstimator = new SwerveDrivePoseEstimator(
                 DriveConstants.SWERVE_KINEMATICS,
                 getGyroHeading(),

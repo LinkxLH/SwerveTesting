@@ -1,9 +1,11 @@
 package frc.robot;
 
+import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.Commands.Swerve.HeadingLockDriveCommand;
+import frc.robot.Commands.Swerve.PoseLockDriveCommand;
 import frc.robot.Commands.Swerve.TeleopDriveCommand;
 import frc.robot.Subsystems.Swerve.SwerveDrive;
 import java.util.concurrent.atomic.AtomicReference;
@@ -36,6 +38,14 @@ public class RobotContainer {
     }
 
     private void configureBindings() {
+        Pose2d target = new Pose2d(3.0, 0.0, new Rotation2d()); // example point
+
+        m_chassisController.y().whileTrue(new PoseLockDriveCommand(
+                () -> -m_chassisController.getLeftY(),
+                () -> -m_chassisController.getLeftX(),
+                () -> target,
+                true));
+
         HeadingLockDriveCommand headingLockCommand = new HeadingLockDriveCommand(
                 () -> -m_chassisController.getLeftY(),
                 () -> -m_chassisController.getLeftX(),

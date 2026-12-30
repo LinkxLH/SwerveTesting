@@ -24,14 +24,14 @@ public final class DriveConstants {
     public static final int[] CANCODER_CAN_IDS = {5, 21, 3, 4};
 
     public static final boolean[] DRIVE_MOTOR_INVERTED = {false, false, false, false};
-    public static final boolean[] STEER_MOTOR_INVERTED = {true, true, true, true};
+    public static final boolean[] STEER_MOTOR_INVERTED = {false, false, false, false};
 
     // Converted from SwerveConsts ABS_ENCODERS offsets (degrees -> rotations)
     public static final double[] CANCODER_MAGNET_OFFSETS_ROTATIONS = {
-        -84.37494557200081 / 360.0,
-        184.8215311667167 / 360.0,
-        100.44635336828412 / 360.0,
-        190.17873540070286 / 360.0
+        -(94.74609605304492) / 360.0,
+        -(137.10938132337606) / 360.0,
+        -(-150.73242584939825) / 360.0,
+        -(-27.68554683833763) / 360.0
     };
 
     // SwerveConsts has GYRO_DIRECTION = -1 (CCW should be positive); sign inversion not yet applied in DriveConstants
@@ -53,10 +53,10 @@ public final class DriveConstants {
     public static final double MK4_STEER_GEAR_RATIO = 12.8;
 
     public static final Translation2d[] MODULE_TRANSLATIONS = {
-        new Translation2d(-CHASSIS_WIDTH_METERS / 2.0, CHASSIS_LENGTH_METERS / 2.0),  // FrontLeft (TL)
-        new Translation2d(CHASSIS_WIDTH_METERS / 2.0, CHASSIS_LENGTH_METERS / 2.0),   // FrontRight (TR)
-        new Translation2d(-CHASSIS_WIDTH_METERS / 2.0, -CHASSIS_LENGTH_METERS / 2.0), // RearLeft (DL)
-        new Translation2d(CHASSIS_WIDTH_METERS / 2.0, -CHASSIS_LENGTH_METERS / 2.0)   // RearRight (DR)
+        new Translation2d( CHASSIS_LENGTH_METERS / 2.0,  CHASSIS_WIDTH_METERS / 2.0), // FL
+        new Translation2d( CHASSIS_LENGTH_METERS / 2.0, -CHASSIS_WIDTH_METERS / 2.0), // FR
+        new Translation2d(-CHASSIS_LENGTH_METERS / 2.0,  CHASSIS_WIDTH_METERS / 2.0), // RL
+        new Translation2d(-CHASSIS_LENGTH_METERS / 2.0, -CHASSIS_WIDTH_METERS / 2.0)  // RR
     };
 
     public static final SwerveDriveKinematics SWERVE_KINEMATICS =
@@ -94,15 +94,15 @@ public final class DriveConstants {
     public static final double DRIVE_KV_VOLT_SEC_PER_METER = 1.0 / 8.5;
     public static final double DRIVE_KA_VOLT_SEC2_PER_METER = 0.0; // Unknown in SwerveConsts
 
-    public static final double STEER_KP = 0.01;
+    public static final double STEER_KP = 0.3;
     public static final double STEER_KI = 0.0;
     public static final double STEER_KD = 0.0;
 
-    public static final double PATH_ROTATION_KP = 0.0; // Unknown in SwerveConsts
+    public static final double PATH_ROTATION_KP = 4.0; 
     public static final double PATH_ROTATION_KI = 0.0; // Unknown in SwerveConsts
     public static final double PATH_ROTATION_KD = 0.0; // Unknown in SwerveConsts
-    public static final double PATH_HEADING_TOLERANCE_RAD = 0.0; // Unknown in SwerveConsts
-
+    public static final double PATH_HEADING_TOLERANCE_RAD = Units.degreesToRadians(2.0);
+    
     // ==================== Odometry & Vision Guards ====================
 
     public static final double ODOMETRY_STATE_STD_DEV_X_METERS = 0.05; // Unknown in SwerveConsts
