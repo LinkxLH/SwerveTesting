@@ -2,13 +2,23 @@ package frc.robot;
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.Commands.Auto.AutonIntegration;
 import frc.robot.Commands.Swerve.HeadingLockDriveCommand;
 import frc.robot.Commands.Swerve.PoseLockDriveCommand;
 import frc.robot.Commands.Swerve.TeleopDriveCommand;
 import frc.robot.Subsystems.Swerve.SwerveDrive;
+
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
+
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.path.GoalEndState;
+import com.pathplanner.lib.path.PathConstraints;
+import com.pathplanner.lib.path.PathPlannerPath;
 
 public class RobotContainer {
 
@@ -24,6 +34,7 @@ public class RobotContainer {
     public RobotContainer() {
         configureDefaultCommands();
         configureBindings();
+        AutonIntegration.configurePathPlanner(m_swerveDrive);
     }
 
     private void configureDefaultCommands() {
@@ -57,7 +68,27 @@ public class RobotContainer {
                 .whileTrue(headingLockCommand);
     }
 
+    double distanceMeters = 3.0; // example distance for autonomous command
+
     public Command getAutonomousCommand() {
-        return null;
+        // forward only, and a path needs some length
+        if (!AutoBuilder.isConfigured() || distanceMeters < 0.1) {
+            return null;
+        }
+        return Commands.defer(() -> {
+            Pose2d start = m_swerveDrive.getPose();
+            Pose2d end = start.plus(new Transform2d(distanceMeters, 0.0, new Rotation2d()));
+
+            PathPlannerPath path = new PathPlannerPath(
+                    PathPlannerPath.waypointsFromPoses(start, end),
+                    new PathConstraints(1.0, 1.0, Math.PI, Math.PI), // slow for testing
+                    null,
+                    new GoalEndState(0.0, start.getRotation()));
+            path.preventFlipping = true;
+
+            return AutoBuilder.followPath(path);
+        }, Set.of(m_swerveDrive));
     }
+
+    
 }

@@ -102,7 +102,7 @@ public final class DriveConstants {
     public static final double PATH_ROTATION_KI = 0.0; // Unknown in SwerveConsts
     public static final double PATH_ROTATION_KD = 0.0; // Unknown in SwerveConsts
     public static final double PATH_HEADING_TOLERANCE_RAD = Units.degreesToRadians(2.0);
-    
+
     // ==================== Odometry & Vision Guards ====================
 
     public static final double ODOMETRY_STATE_STD_DEV_X_METERS = 0.05; // Unknown in SwerveConsts
@@ -111,7 +111,7 @@ public final class DriveConstants {
 
     public static final double VISION_MAX_AMBIGUITY = 0.0; // Unknown in SwerveConsts
     public static final double VISION_MAX_POSE_JUMP_METERS = 0.0; // Unknown in SwerveConsts
+    public static final double PATH_TRANSLATION_KP = 4;
     public static final double PATH_TRANSLATION_KI = 0;
-    public static final double PATH_TRANSLATION_KP = 0;
     public static final double PATH_TRANSLATION_KD = 0;
 }

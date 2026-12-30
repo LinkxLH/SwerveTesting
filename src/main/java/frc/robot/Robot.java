@@ -24,8 +24,8 @@ public class Robot extends TimedRobot {
 
   @Override
   public void robotInit() {
-    SwerveDrive.getInstance().resetPose(new Pose2d());
     SwerveDrive.getInstance().resetGyroHeading();
+    SwerveDrive.getInstance().resetPose(new Pose2d());
   }
 
   @Override
@@ -49,6 +49,9 @@ public class Robot extends TimedRobot {
     if (m_autonomousCommand != null) {
       CommandScheduler.getInstance().schedule(m_autonomousCommand);
     }
+
+    SwerveDrive.getInstance().resetGyroHeading();
+    SwerveDrive.getInstance().resetPose(new Pose2d());
   }
 
   @Override
